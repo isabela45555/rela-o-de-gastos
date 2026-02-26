@@ -1,0 +1,10451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    <title>Controle de Gastos da Empresa</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Controle de Gastos</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/exportar">Exportar CSV</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+
+        <div class="container-custom">
+            <h1>Controle de Gastos da Empresa</h1>
+
+
+
+            <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
+                <a href="/atualizar" class="btn btn-primary btn-sm">🔄 Atualizar agora</a>
+
+                <!-- filtro rápido com formulário -->
+                <form method="get" action="/" class="filter-form d-flex align-items-center gap-2 mb-0">
+                    <label for="filtrar" class="col-form-label small mb-0">Mostrar:</label>
+                    <select name="filtrar" id="filtrar" class="form-select form-select-sm">
+                        <option value="" selected>Tudo</option>
+                        <option value="vencidas">Faturas vencidas</option>
+                    </select>
+                    <button type="submit" class="btn btn-secondary btn-sm">Aplicar</button>
+                </form>
+            </div>
+
+
+
+
+
+            <div class="header-with-badge">
+                <h2>
+
+                    🔔 Faturas vencidas e próximas a vencer
+
+
+                    <span class="alerta-count">4 vencida(s)</span>
+
+
+                    <span class="alerta-count" style="background:#ff9800; margin-left:8px;">5
+                        próxima(s)</span>
+
+                </h2>
+            </div>
+
+
+            <table>
+                <tr>
+                    <th>Produto/Serviço</th>
+                    <th>Fornecedor</th>
+                    <th>Nº do Lançamento</th>
+                    <th>Valor</th>
+                    <th>Vencimento</th>
+                    <th>Dias para vencer</th>
+                </tr>
+
+
+
+                <tr class="alerta">
+                    <td>Licenças Microsoft</td>
+                    <td><strong>INGRAM MICRO BRASIL LTDA</strong></td>
+                    <td><strong style="color:#0066cc;">9788</strong></td>
+                    <td style="font-weight:600; text-align:right;">R$ 21.922,00</td>
+                    <td>12/03/2026</td>
+                    <td>
+                        <span class="dias-vencer dias-aviso">
+                            15 dia(s) </span>
+                    </td>
+                </tr>
+
+
+                <tr class="alerta">
+                    <td>Licenças Microsoft</td>
+                    <td><strong>INGRAM MICRO BRASIL LTDA</strong></td>
+                    <td><strong style="color:#000000;">9795</strong></td>
+                    <td style="font-weight:600; text-align:right;">R$ 547.120,18</td>
+                    <td>11/03/2026</td>
+                    <td>
+                        <span class="dias-vencer dias-aviso">
+                            14 dia(s) </span>
+                    </td>
+                </tr>
+
+
+                <tr class="alerta">
+                    <td>Assinatura do Microsoft Azure</td>
+                    <td><strong>INGRAM MICRO BRASIL LTDA</strong></td>
+                    <td><strong style="color:#000000;">9801</strong></td>
+                    <td style="font-weight:600; text-align:right;">R$ 94.607,45</td>
+                    <td>13/03/2026</td>
+                    <td>
+                        <span class="dias-vencer dias-ok">
+                            16 dia(s) </span>
+                    </td>
+                </tr>
+
+
+                <tr class="alerta">
+                    <td>Licenças Microsoft</td>
+                    <td><strong>INGRAM MICRO BRASIL LTDA</strong></td>
+                    <td><strong style="color:#000000;">9802</strong></td>
+                    <td style="font-weight:600; text-align:right;">R$ 19.458,60</td>
+                    <td>13/03/2026</td>
+                    <td>
+                        <span class="dias-vencer dias-ok">
+                            16 dia(s) </span>
+                    </td>
+                </tr>
+
+
+                <tr class="alerta">
+                    <td>Link de Internet</td>
+                    <td><strong>MUNDIVOX NETWORKS LTDA</strong></td>
+                    <td><strong style="color:#000000;">71</strong></td>
+                    <td style="font-weight:600; text-align:right;">R$ 5.680,00</td>
+                    <td>20/03/2026</td>
+                    <td>
+                        <span class="dias-vencer dias-ok">
+                            23 dia(s) </span>
+                    </td>
+                </tr>
+
+            </table>
+
+
+            <h2>📋 Todos os lançamentos</h2>
+
+            <table class="table table-bordered table-sm">
+                <tr>
+
+                    <th>Produto/Serviço</th>
+
+                    <th>Fornecedor</th>
+
+                    <th>Valor</th>
+
+                    <th>Centro de Custo</th>
+
+                    <th>Nº da NF</th>
+
+                    <th>Forma de Pagamento</th>
+
+                    <th>Data de Vencimento</th>
+
+                    <th>Data de Lançamento</th>
+
+                    <th>Nº do Lançamento</th>
+
+                    <th>Enviado para Pagamento?</th>
+
+                    <th>Dias para Vencer</th>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        24.865,45
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        214702
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        01/01/2026
+
+                    </td>
+
+                    <td>
+
+                        02/12/2025
+
+                    </td>
+
+                    <td>
+
+                        14
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -55
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        12.919,63
+
+                    </td>
+
+                    <td>
+
+                        110010011 / 110010030 / 300020001
+
+                    </td>
+
+                    <td>
+
+                        215247
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        02/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9434
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -41
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        3.614,22
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        10387
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/01/2026
+
+                    </td>
+
+                    <td>
+
+                        05/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9437
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -51
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        3.717,66
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        615
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        05/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9443
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -42
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Hardware
+
+                    </td>
+
+                    <td>
+
+                        ARKLOK EQUIPAMENTOS DE INFORMÁTICA S.A
+
+                    </td>
+
+                    <td>
+
+                        25.158,59
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        766811
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/01/2026
+
+                    </td>
+
+                    <td>
+
+                        05/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9473
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -51
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791000122)
+
+                    </td>
+
+                    <td>
+
+                        2.008,31
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4310441
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9440
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -42
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791000122)
+
+                    </td>
+
+                    <td>
+
+                        6.803,42
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4310496
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9441
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -32
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        39.910,23
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        613
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9444
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -29
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX COMUNICACOES LTDA
+
+                    </td>
+
+                    <td>
+
+                        2.736,64
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        192893
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9445
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -26
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX CLOUD LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.833,46
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        211238
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9446
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -51
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Hardware
+
+                    </td>
+
+                    <td>
+
+                        ARKLOK EQUIPAMENTOS DE INFORMÁTICA S.A
+
+                    </td>
+
+                    <td>
+
+                        942,48
+
+                    </td>
+
+                    <td>
+
+                        151630001 - BANCO BRADESCO S.A
+
+                    </td>
+
+                    <td>
+
+                        766537
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        02/01/2026
+
+                    </td>
+
+                    <td>
+
+                        11/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9480
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -54
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Impressoras
+
+                    </td>
+
+                    <td>
+
+                        CAMASSO COMERCIO E SERVICOS DE INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.113,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        5727
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        16/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9494
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -27
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Assinatura do Microsoft Azure
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.699,39
+
+                    </td>
+
+                    <td>
+
+                        300020001 - TECH HUB
+
+                    </td>
+
+                    <td>
+
+                        148249
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        16/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9495
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -44
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX NETWORKS LTDA
+
+                    </td>
+
+                    <td>
+
+                        5.680,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        208447
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        17/12/2025
+
+                    </td>
+
+                    <td>
+
+                        30
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Equipamento de Videoconferência
+
+                    </td>
+
+                    <td>
+
+                        3 ON COMERCIO E SERVICOS EM TECNOLOGIA EIRELI
+
+                    </td>
+
+                    <td>
+
+                        11.784,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        166319
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        17/12/2025
+
+                    </td>
+
+                    <td>
+
+                        31
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -48
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        4.432,13
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        7330
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        17/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9496
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -42
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças do Microsoft 365
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        514.957,86
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        152083
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        18/12/2025
+
+                    </td>
+
+                    <td>
+
+                        9593
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -41
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        1.796,50
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        97
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        06/01/2026
+
+                    </td>
+
+                    <td>
+
+                        02/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9633
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -50
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        97.422,77
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -31
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        29.226,90
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -31
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        BPO TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        2.112,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        34550
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9583
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -41
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        BPO TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        7.200,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        34574
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9586
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -44
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamento
+
+                    </td>
+
+                    <td>
+
+                        GLOBAL DISTRIBUICAO DE BENS DE CONSUMO LTDA
+
+                    </td>
+
+                    <td>
+
+                        521.465,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        7179
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9588
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -48
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -31
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/01/2026
+
+                    </td>
+
+                    <td>
+
+                        07/01/2026
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -31
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        357.750,32
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        24363
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9600
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        196.015,70
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        24362
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9600
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Assinatura do Microsoft Azure
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        36,40
+
+                    </td>
+
+                    <td>
+
+                        152140001 - BANCO DIGIO
+
+                    </td>
+
+                    <td>
+
+                        145015
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9604
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -47
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Assinatura do Microsoft Azure
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        10,04
+
+                    </td>
+
+                    <td>
+
+                        152140001 - BANCO DIGIO
+
+                    </td>
+
+                    <td>
+
+                        145013
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9604
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -47
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças do Microsoft 365
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        2.982,69
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        163052
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        04/02/2026
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9606
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -21
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        330.659,49
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        23661
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9616
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -48
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        220.154,74
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        23662
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        08/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9616
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -48
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Assessoria e Consultoria em Informatica
+
+                    </td>
+
+                    <td>
+
+                        IPSP SOROCABA SISTEMAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.833,99
+
+                    </td>
+
+                    <td>
+
+                        110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        3631
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9617
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        6.950,64
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4336795
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9622
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        2.035,47
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4336762
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9627
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        3.767,93
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        11843
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9630
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        40.449,73
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        11862
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9632
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            2
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        15.519,42
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        11939
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9925
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        OSI CONNECT TELECOMUNICACOES E SERVICOS LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.898,00
+
+                    </td>
+
+                    <td>
+
+                        300020001 - TECH HUB
+
+                    </td>
+
+                    <td>
+
+                        135892
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9643
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        VOGEL SOLUCOES EM TELECOMUNICACOES E INFORMATICA S.A
+
+                    </td>
+
+                    <td>
+
+                        6.104,95
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN/110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        526865509
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9644
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        4.036,80
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        99
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        19/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9646
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -37
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Telefonia Móvel
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        9.738,96
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        432454506
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        17/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9647
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -39
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS
+
+                    </td>
+
+                    <td>
+
+                        26.100,98
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        3801459
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        21/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9648
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -35
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        17.348,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        216955
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        01/02/2026
+
+                    </td>
+
+                    <td>
+
+                        12/01/2026
+
+                    </td>
+
+                    <td>
+
+                        36
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -24
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        8.677,17
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        11888
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        13/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9638
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -42
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        1.797,59
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        17888
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9649
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        12.919,63
+
+                    </td>
+
+                    <td>
+
+                        110010011 / 110010030 / 300020001
+
+                    </td>
+
+                    <td>
+
+                        215247
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9650
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -41
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A (53113791001285)
+
+                    </td>
+
+                    <td>
+
+                        4.274,64
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        17863
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9651
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Impressoras
+
+                    </td>
+
+                    <td>
+
+                        CAMASSO COMERCIO E SERVICOS DE INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.113,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        5843
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        28/02/2026
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9652
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            3
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX COMUNICACOES LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.750,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        194649
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        28/02/2026
+
+                    </td>
+
+                    <td>
+
+                        14/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9655
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            3
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        STIPTOP TECNOLOGIA DA INFORMACAO LTDA
+
+                    </td>
+
+                    <td>
+
+                        6.937,50
+
+                    </td>
+
+                    <td>
+
+                        110010037 - CONTABIL E FINANCEIRO
+
+                    </td>
+
+                    <td>
+
+                        374
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9656
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        3.614,22
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        17666_x000D_
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9657
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -20
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Telefonia Móvel
+
+                    </td>
+
+                    <td>
+
+                        TIM S.A
+
+                    </td>
+
+                    <td>
+
+                        17.436,68
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        5664029228
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9659
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX NETWORKS LTDA
+
+                    </td>
+
+                    <td>
+
+                        5.680,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        214558
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/02/2026
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        38
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -5
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Yubikeys
+
+                    </td>
+
+                    <td>
+
+                        MTRIX GmbH
+
+                    </td>
+
+                    <td>
+
+                        3.815,40
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        R29041
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        28/01/2026
+
+                    </td>
+
+                    <td>
+
+                        15/01/2026
+
+                    </td>
+
+                    <td>
+
+                        40
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -28
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        STIPTOP TECNOLOGIA DA INFORMACAO LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.300,00
+
+                    </td>
+
+                    <td>
+
+                        110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        376
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        19/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9662
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        97.275,82
+
+                    </td>
+
+                    <td>
+
+                        140010032 - TIM ULTRAFIBRA 70% - 140010033 - TIM - CONSUMER SMB 30%
+
+                    </td>
+
+                    <td>
+
+                        170373
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/02/2026
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9670
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -9
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ARKLOK EQUIPAMENTOS DE INFORMÁTICA S.A
+
+                    </td>
+
+                    <td>
+
+                        25.158,59
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        770181
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9674
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        2.042,65
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        100
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        27/01/2026
+
+                    </td>
+
+                    <td>
+
+                        21/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9677
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -29
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft 365 Business Standard
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        2.800,50
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        113772
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        22/01/2026
+
+                    </td>
+
+                    <td>
+
+                        27/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9198
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -34
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        1.612,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        102
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        27/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9690
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -22
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ELETRONICA SANTANA LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.457,60
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        395653
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        27/01/2026
+
+                    </td>
+
+                    <td>
+
+                        46
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        2.080,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        15099
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/01/2026
+
+                    </td>
+
+                    <td>
+
+                        28/01/2026
+
+                    </td>
+
+                    <td>
+
+                        49
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -51
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        5.200,01
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        15101
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/01/2026
+
+                    </td>
+
+                    <td>
+
+                        28/01/2026
+
+                    </td>
+
+                    <td>
+
+                        51
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -51
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        5.200,01
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        21087
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        28/01/2026
+
+                    </td>
+
+                    <td>
+
+                        52
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -20
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        LOG 10 EXPRESS LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.931,80
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        12959
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9695
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro 27&#34; Plus P2725QE
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        31.311,96
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8121051
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9696
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -22
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro 27&#34; Plus P2725QE
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        27.349,76
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8121051
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        28/01/2026
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9696
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -28
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro 27&#34; Plus P2725QE
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        27.025,72
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8121051
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9696
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro 27&#34; Plus P2725QE
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        27.025,72
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8121051
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/03/2026
+
+                    </td>
+
+                    <td>
+
+                        29/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9696
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            29
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        185.287,24
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        25044
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9730
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -15
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        371.585,23
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        25043
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9730
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            0
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        FUTURESTORE SERVICOS DE TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        51.062,25
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        25039
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9730
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            0
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        236.081,52
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        167984
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9731
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -13
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        333.728,28
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        170025
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9731
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -9
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX CLOUD LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.988,23
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        139581
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9755
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -22
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX CLOUD LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.988,23
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        139579
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9755
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -22
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX CLOUD LTDA
+
+                    </td>
+
+                    <td>
+
+                        397,65
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        139580
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        30/01/2026
+
+                    </td>
+
+                    <td>
+
+                        9755
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -22
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        STIPTOP TECNOLOGIA DA INFORMACAO LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.200,00
+
+                    </td>
+
+                    <td>
+
+                        110010037 - CONTABIL E FINANCEIRO
+
+                    </td>
+
+                    <td>
+
+                        378
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9744
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -20
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        10.550,44
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46959
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        01/03/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9745
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            4
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        10.550,44
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46959
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/03/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9745
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            19
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        BPO TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        7.200,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        34855
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9747
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -13
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        BPO TECNOLOGIA LTDA
+
+                    </td>
+
+                    <td>
+
+                        1.908,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        34856
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/02/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9749
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -9
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        1.922,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        103
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9750
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -15
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        10.553,62
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46959
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        31/03/2026
+
+                    </td>
+
+                    <td>
+
+                        03/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9745
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            34
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            29
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        34
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            29
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        STIPTOP TECNOLOGIA DA INFORMACAO LTDA
+
+                    </td>
+
+                    <td>
+
+                        7.837,50
+
+                    </td>
+
+                    <td>
+
+                        110010037 - CONTABIL E FINANCEIRO
+
+                    </td>
+
+                    <td>
+
+                        382
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9757
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -15
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        12.919,63
+
+                    </td>
+
+                    <td>
+
+                        110010011 / 110010030 / 300020001
+
+                    </td>
+
+                    <td>
+
+                        217599
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        15/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9758
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -10
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        3.614,22
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        26364
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9759
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            8
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        6.950,64
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4367137
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9762
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            27
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        2.035,47
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        4367117
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9762
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            19
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        15.519,42
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        23593
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9763
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        8.677,17
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        23544
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        18/02/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9763
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -7
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licença do TOTVS
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        40.449,73
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        23508
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9763
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        3.767,93
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        23487
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/03/2026
+
+                    </td>
+
+                    <td>
+
+                        05/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9763
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            19
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Locação de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ELETRONICA SANTANA LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.457,60
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        395653
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        17/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        46
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            20
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.281,10
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        218902
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        01/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        58
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            4
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ALLIED TECNOLOGIA S.A
+
+                    </td>
+
+                    <td>
+
+                        4.652,76
+
+                    </td>
+
+                    <td>
+
+                        150380001 - SICOOB
+
+                    </td>
+
+                    <td>
+
+                        360062
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/02/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9756
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            0
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ALLIED TECNOLOGIA S.A
+
+                    </td>
+
+                    <td>
+
+                        4.652,62
+
+                    </td>
+
+                    <td>
+
+                        150380001 - SICOOB
+
+                    </td>
+
+                    <td>
+
+                        360062
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9756
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        6.997,80
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46963
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        01/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        64
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            4
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        6.997,80
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46963
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        64
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            19
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        UNENTEL SOLUCOES TECNOLOGICAS LTDA
+
+                    </td>
+
+                    <td>
+
+                        6.999,90
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        46963
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        31/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        64
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            34
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        CTINET SOLUCOES EM CONECTIVIDADE E INFORMATICA LTDA
+
+                    </td>
+
+                    <td>
+
+                        12.919,63
+
+                    </td>
+
+                    <td>
+
+                        110010011 / 110010030 / 300020001
+
+                    </td>
+
+                    <td>
+
+                        219299
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        15/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9764
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            18
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX COMUNICAÇÕES LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.750,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        196366
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        30/03/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9765
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            33
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        OSI CONNECT TELECOMUNICACOES E SERVICOS LTDA
+
+                    </td>
+
+                    <td>
+
+                        3.898,00
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        300
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/02/2026
+
+                    </td>
+
+                    <td>
+
+                        06/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9766
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -5
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        203,64
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        2010889002
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -40
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        203,64
+
+                    </td>
+
+                    <td>
+
+                        110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        2017536011
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -9
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        139,99
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO SEDE BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        2010815709
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -40
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        139,99
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO SEDE BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        2017533307
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -9
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        493,08
+
+                    </td>
+
+                    <td>
+
+                        110010033 - TRANCOSO
+
+                    </td>
+
+                    <td>
+
+                        2012657202
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/01/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -36
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        493,08
+
+                    </td>
+
+                    <td>
+
+                        110010033 - TRANCOSO
+
+                    </td>
+
+                    <td>
+
+                        2019718420
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/02/2026
+
+                    </td>
+
+                    <td>
+
+                        09/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9775
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -5
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro 27&#34; Plus P2725QE
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        27.025,72
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8121051
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/04/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9696
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            59
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        SAMM TECNOLOGIA E TELECOMUNICACOES S.A
+
+                    </td>
+
+                    <td>
+
+                        5.200,01
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        28399
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        05/03/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        65
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            8
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        1.581,70
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        104
+
+                    </td>
+
+                    <td>
+
+                        Transferência
+
+                    </td>
+
+                    <td>
+
+                        17/02/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9785
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -8
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Telefonia Móvel
+
+                    </td>
+
+                    <td>
+
+                        TIM S.A
+
+                    </td>
+
+                    <td>
+
+                        18.179,97
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        5683555100
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/02/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9781
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -5
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        VOGEL SOLUCOES EM TELECOMUNICACOES E INFORMATICA S.A
+
+                    </td>
+
+                    <td>
+
+                        6.193,63
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN/110010030 - EDIFICIO VILA OLIMPIA
+
+                    </td>
+
+                    <td>
+
+                        529894054
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/02/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9782
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -5
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS
+
+                    </td>
+
+                    <td>
+
+                        35.010,55
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        3820570
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        23/02/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9784
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -2
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Telefonia Móvel
+
+                    </td>
+
+                    <td>
+
+                        TELEFONICA BRASIL S.A
+
+                    </td>
+
+                    <td>
+
+                        9.893,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        432454506
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        17/02/2026
+
+                    </td>
+
+                    <td>
+
+                        10/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9783
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -8
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        21.922,00
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        185987
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        12/03/2026
+
+                    </td>
+
+                    <td>
+
+                        11/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9788
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            15
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/04/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            59
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/04/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            59
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/05/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            89
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ALLIED TECNOLOGIA S.A
+
+                    </td>
+
+                    <td>
+
+                        4.652,62
+
+                    </td>
+
+                    <td>
+
+                        110010011 - EDIFICIO BRASCAN
+
+                    </td>
+
+                    <td>
+
+                        360062
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/04/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        9756
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            61
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        25/05/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            89
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        4.871,15
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306304
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/06/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            119
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Monitor Dell Pro Plus 24&#34; P2425H
+
+                    </td>
+
+                    <td>
+
+                        DELL COMPUTADORES DO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        16.237,13
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        8306277
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/06/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        44
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            119
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ALLIED TECNOLOGIA S.A
+
+                    </td>
+
+                    <td>
+
+                        4.652,62
+
+                    </td>
+
+                    <td>
+
+                        150380001 - SICOOB
+
+                    </td>
+
+                    <td>
+
+                        360062
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        27/04/2026
+
+                    </td>
+
+                    <td>
+
+
+
+                    </td>
+
+                    <td>
+
+                        9756
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-ok">
+                            61
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        547.120,18
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        187979
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        11/03/2026
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9795
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            14
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Suporte Técnico em Informática
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        4.483,10
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        29331
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        16/03/2026
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9797
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            19
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Processamento de Dados
+
+                    </td>
+
+                    <td>
+
+                        TOTVS S.A.
+
+                    </td>
+
+                    <td>
+
+                        1.797,59
+
+                    </td>
+
+                    <td>
+
+                        110010025 - RH / 110010037 - CONTAB E FIN
+
+                    </td>
+
+                    <td>
+
+                        29354
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/03/2026
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9797
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            27
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ELETRONICA SANTANA LTDA
+
+                    </td>
+
+                    <td>
+
+                        48.498,30
+
+                    </td>
+
+                    <td>
+
+                        700010001 - ACT WORKS
+
+                    </td>
+
+                    <td>
+
+                        392659
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        26/01/2026
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9798
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -30
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Compra de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ELETRONICA SANTANA LTDA
+
+                    </td>
+
+                    <td>
+
+                        46.949,00
+
+                    </td>
+
+                    <td>
+
+                        700010001 - ACT WORKS
+
+                    </td>
+
+                    <td>
+
+                        392659
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        15/02/2026
+
+                    </td>
+
+                    <td>
+
+                        12/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9798
+
+                    </td>
+
+                    <td>
+
+                        Sim
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -10
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Assinatura do Microsoft Azure
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        94.607,45
+
+                    </td>
+
+                    <td>
+
+                        140010033 - 140010032 - 140010031 - 140010021
+
+                    </td>
+
+                    <td>
+
+                        192021
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        13/03/2026
+
+                    </td>
+
+                    <td>
+
+                        19/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9801
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            16
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Licenças Microsoft
+
+                    </td>
+
+                    <td>
+
+                        INGRAM MICRO BRASIL LTDA
+
+                    </td>
+
+                    <td>
+
+                        19.458,60
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        192360
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        13/03/2026
+
+                    </td>
+
+                    <td>
+
+                        19/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9802
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            16
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        ERICSON RICARDO DE ARAUJO ALVES
+
+                    </td>
+
+                    <td>
+
+                        1.971,80
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        105
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        24/02/2026
+
+                    </td>
+
+                    <td>
+
+                        19/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9803
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -1
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Frete de Equipamentos
+
+                    </td>
+
+                    <td>
+
+                        EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS
+
+                    </td>
+
+                    <td>
+
+                        35.010,55
+
+                    </td>
+
+                    <td>
+
+                        RATEADO
+
+                    </td>
+
+                    <td>
+
+                        3820570
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        23/02/2026
+
+                    </td>
+
+                    <td>
+
+                        19/02/2026
+
+                    </td>
+
+                    <td>
+
+                        9804
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-urgente">
+                            -2
+                        </span>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        Link de Internet
+
+                    </td>
+
+                    <td>
+
+                        MUNDIVOX NETWORKS LTDA
+
+                    </td>
+
+                    <td>
+
+                        5.680,00
+
+                    </td>
+
+                    <td>
+
+                        190150001 - BMW MANUFACTURING CO., LLC
+
+                    </td>
+
+                    <td>
+
+                        220719
+
+                    </td>
+
+                    <td>
+
+                        Boleto
+
+                    </td>
+
+                    <td>
+
+                        20/03/2026
+
+                    </td>
+
+                    <td>
+
+                        19/02/2026
+
+                    </td>
+
+                    <td>
+
+                        71
+
+                    </td>
+
+                    <td>
+
+                        Não
+
+                    </td>
+
+                    <td>
+
+                        <span class="dias-vencer dias-aviso">
+                            23
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <div class="refresh-info">
+                🔄 Página atualiza automaticamente a cada 10 segundos
+            </div>
+
+        </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.ultimaImportacao = "";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const urgentes = document.querySelectorAll('.alerta-urgente');
+            if (urgentes.length > 0 && 'Notification' in window) {
+                if (Notification.permission === 'granted') {
+                    new Notification('⚠️ Alerta: Faturas vencendo!', {
+                        body: `Você tem ${urgentes.length} fatura(s) vencendo em até 7 dias.`,
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="75" font-size="75">⚠️</text></svg>'
+                    });
+                } else if (Notification.permission !== 'denied') {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === 'granted') {
+                            new Notification('⚠️ Alerta: Faturas vencendo!', {
+                                body: `Você tem ${urgentes.length} fatura(s) vencendo em até 7 dias.`,
+                                icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="75" font-size="75">⚠️</text></svg>'
+                            });
+                        }
+                    });
+                }
+            }
+
+            setInterval(async () => {
+                try {
+                    const resp = await fetch('/api/resumo');
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    if (data.ultima_importacao && data.ultima_importacao !== window.ultimaImportacao) {
+                        window.location.reload();
+                    }
+                } catch (e) {
+                    console.warn('Falha ao consultar /api/resumo', e);
+                }
+            }, 8000);
+        });
+    </script>
+
+</body>
+
+</html>
